@@ -18,8 +18,10 @@ with ZipFile(archive) as extension:
 (media / "logo.png").write_bytes((root / "extension/icons/128.png").read_bytes())
 for name, shot in [("quick-settings.png", "favorite.png"), ("preferences.png", "naming.png"), ("dark.png", "dark.png")]:
     (media / name).write_bytes((root / "docs" / shot).read_bytes())
-assets = {"index.html", "style.css", "page.js", "releases.js", archive.name, "media/logo.png",
+assets = {"picdrop.user.js", "index.html", "style.css", "page.js", "releases.js", archive.name, "media/logo.png",
           "media/quick-settings.png", "media/preferences.png", "media/dark.png"}
+script = (site / "picdrop.user.js").read_text(encoding="utf8")
+assert script.startswith("// ==UserScript==") and "// ==/UserScript==" in script
 for item in ("drag", "quick", "note", "dock"):
     for suffix in (".mp4", ".webp", "-still.webp"):
         rel = "media/" + item + suffix

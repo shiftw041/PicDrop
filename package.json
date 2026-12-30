@@ -1,11 +1,14 @@
 {
   "name": "picdrop",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "test": "node --test tests/core.test.cjs tests/metadata.test.cjs",
     "test:extension": "node --test tests/extension.test.cjs",
     "test:site": "node --test tests/site.test.cjs",
+    "userscript": "node tools/build-userscript.cjs",
+    "test:userscript": "node --test tests/userscript.test.cjs",
     "art": "node tools/art.cjs"
   },
   "devDependencies": {

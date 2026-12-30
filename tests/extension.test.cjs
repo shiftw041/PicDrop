@@ -56,7 +56,7 @@ test('MV3 local fixtures | gestures, classification and persistence', {timeout:2
   t.after(()=>server.close());
   const url='http://127.0.0.1:'+server.address().port;
   const ctx=await chromium.launchPersistentContext(profile,{
-    channel:'chromium',headless:true,downloadsPath:dest,viewport:{width:1120,height:720},
+    channel:process.env.PICDROP_BROWSER||'chromium',headless:true,downloadsPath:dest,viewport:{width:1120,height:720},
     args:['--lang=zh-CN','--disable-gpu','--disable-extensions-except='+extension,'--load-extension='+extension,'--no-first-run','--disable-background-networking']
   });
   t.after(async()=>{

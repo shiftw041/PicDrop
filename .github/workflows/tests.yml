@@ -1,0 +1,32 @@
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: node tools/build-userscript.cjs --check
+      - run: node --check site/picdrop.user.js
+      - run: python3 tools/package.py && python3 tools/package_site.py
+      - run: npx playwright install --with-deps --no-shell chromium
+      - run: npm run test:userscript
+      - run: npm run test:site
+      - run: npm run test:extension

@@ -65,7 +65,12 @@ test('介绍页 | 纵向教程、聚焦与播放、安装包、商店预留、�
   await shot('site-desktop',true);await shot('site-hero');
   await page.locator('[data-shot="dark"]').click();
   assert.equal(await page.locator('#shot').getAttribute('src'),'media/dark.png');
-  assert.equal(await page.locator('[data-release][aria-disabled=true]:not([href])').count(),2);
+  const script=page.locator('[data-release="userscript"]');
+  assert.match(await script.getAttribute('href'),/^https:\/\/(shiftw041\.github\.io\/PicDrop\/picdrop\.user\.js|greasyfork\.org\/)/);
+  assert.equal(await script.getAttribute('aria-disabled'),null);
+  const edge=page.locator('[data-release="edge"]');
+  if(await edge.getAttribute('href'))assert.match(await edge.getAttribute('href'),/^https:\/\/microsoftedge\.microsoft\.com\//);
+  else assert.equal(await edge.getAttribute('aria-disabled'),'true');
   assert.equal(await page.locator('.addresses button').count(),2);
   await page.locator('#credits').click();
   assert.equal(await page.locator('dialog a').count(),8);

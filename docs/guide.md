@@ -4,6 +4,10 @@
 
 ## 安装与更新
 
+**扩展和油猴脚本任选一种**，同时启用可能导致重复保存。
+
+### 浏览器扩展
+
 1. 下载并解压 [picdrop.zip](https://shiftw041.github.io/PicDrop/picdrop.zip)。从源码安装可直接使用 [extension](../extension) 目录。
 2. 在 Chrome 打开 `chrome://extensions`，或在 Edge 打开 `edge://extensions`。开启「开发者模式」，点击「加载已解压的扩展程序」，选择包含 [manifest.json](../extension/manifest.json) 的目录。
 3. 在[首次使用教程](welcome.png)里试拖图片。练习不会保存文件。刷新已打开的网页即可使用，点击工具栏中的问号可重看教程。
@@ -11,6 +15,16 @@
 更新时，把新版文件放回原加载目录，在扩展管理页点击「重新加载」，然后刷新网页。这样可以沿用保存路径和分类，旧版「留一张」也可用此方式升级。
 
 [Chrome 安装说明](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world) · [Edge 安装说明](https://learn.microsoft.com/en-ca/microsoft-edge/extensions/getting-started/extension-sideloading)
+
+### 油猴脚本
+
+安装支持 Blob 下载的 [Tampermonkey](https://www.tampermonkey.net/)（5.4.6226 或更新版本），再点击[安装图兜脚本](https://shiftw041.github.io/PicDrop/picdrop.user.js)。在脚本管理器内确认安装，刷新图片所在页面。在油猴菜单选择「图兜 · 偏好设置与暂存」。
+
+- 下载由脚本管理器处理。浏览器 API 模式可指定下载子目录，其他模式以分类名作为文件名前缀。实际支持取决于管理器和浏览器。任意目录授权仅扩展版支持。
+- 脚本的暂存只在当前页面有效，刷新或关闭前请先保存。批量保存使用设置里的默认收藏夹。扩展版支持跨页面暂存。
+- 图片与网页可能位于不同域名。脚本只在你保存或暂存时读取选中的图片，首次跨域请求可能需要确认。
+
+以下说明以浏览器扩展为准。
 
 ## 拖动与右键
 

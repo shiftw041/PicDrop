@@ -11,6 +11,8 @@ npm install
 npm test
 npx playwright install --no-shell chromium
 npm run test:extension
+npm run userscript
+npm run test:userscript
 python tools/package.py
 python tools/package_site.py
 npm run test:site
@@ -20,11 +22,15 @@ npm run test:site
 
 集成测试使用独立临时浏览器配置和本机两个 HTTP 来源，覆盖手势、设置、文件内容、重名、分类、备注和错误响应。系统目录选择框由浏览器隔离文件系统的真实目录句柄替代，以验证读写与句柄持久化。系统授权对话框、长期授权以及具体社交网站的兼容性仍需实际环境验证。
 
+## 油猴脚本
+
+运行 `npm run userscript` 会将共用的手势、命名、图片备注模块和 [脚本适配代码](../userscript) 合并到 [picdrop.user.js](../site/picdrop.user.js)。这份脚本不依赖远程代码。自动化测试在隔离页面中模拟 GM 接口，不会安装或改动个人浏览器的扩展。
+
 ## 介绍页与演示
 
 [介绍页](../site/index.html)是纯静态网页，解压介绍页包后直接打开 `index.html` 即可使用。可在介绍页中下载同目录内的 `picdrop.zip`。页面不需要云服务或外部脚本，未联网时也可播放演示。四段教程纵向排列，滚动到画面时自动播放，离开后暂停。系统开启「减少动态效果」时显示静态画面。演示使用局部放大，原始视频和 WebP 动图均在 [site/media](../site/media) 中。运行 `node tools/readme-demo.cjs` 可用短拖快存动图重新生成 [README 的圆角动图](quick.webp)。
 
-Edge 扩展商店和油猴脚本的地址统一配置在 [site/releases.js](../site/releases.js)。留空时显示待发布状态，填入正式 HTTPS 地址后对应入口自动启用。商店文案见 [docs/store.md](store.md)。
+Edge 扩展商店和油猴脚本的地址统一配置在 [site/releases.js](../site/releases.js)。脚本当前使用直装链接。商店地址留空时显示待发布状态，填入正式 HTTPS 地址后对应入口自动启用。商店文案见 [docs/store.md](store.md)。
 
 [图标](../tools/picdrop.svg)与练习插画独立绘制。演示使用收藏操作的真实浏览器画面，按教学节奏补充了鼠标位置、点击波纹和停顿。参考 [Eagle 扩展介绍](https://cn.eagle.cool/extensions)分场景演示的思路和 [Nab](https://github.com/theinstantwin/nab) 的聚焦动效。照片来自 [Pexels 许可](https://www.pexels.com/license/)下的摄影作品，未使用 AI 绘图。所有原作链接与署名均列在页面底部的「摄影作品与授权」中。成品页面只包含教程媒体，不提供单独的图库下载。
 
@@ -39,3 +45,7 @@ git subtree push --prefix=site origin gh-pages
 ```
 
 可在 [Actions](https://github.com/shiftw041/PicDrop/actions) 查看部署结果。仅更新 README 或文档无需部署网站。
+
+## 授权
+
+图兜原创代码以 [MIT 许可证](../LICENSE) 发布。第三方拼音表保留[原作者的许可证和署名](../extension/pinyin-data.js)。演示中的摄影作品适用各自原始授权，不在项目代码许可证范围内。
