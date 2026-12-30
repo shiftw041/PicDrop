@@ -30,7 +30,7 @@ npm run test:site
 
 [介绍页](../site/index.html)是纯静态网页，解压介绍页包后直接打开 `index.html` 即可使用。可在介绍页中下载同目录内的 `picdrop.zip`。页面不需要云服务或外部脚本，未联网时也可播放演示。四段教程纵向排列，滚动到画面时自动播放，离开后暂停。系统开启「减少动态效果」时显示静态画面。演示使用局部放大，原始视频和 WebP 动图均在 [site/media](../site/media) 中。运行 `node tools/readme-demo.cjs` 可用短拖快存动图重新生成 [README 的圆角动图](quick.webp)。
 
-Edge 扩展商店和油猴脚本的地址统一配置在 [site/releases.js](../site/releases.js)。脚本当前使用直装链接。商店地址留空时显示待发布状态，填入正式 HTTPS 地址后对应入口自动启用。商店文案见 [docs/store.md](store.md)。
+商店链接在 [site/releases.js](../site/releases.js) 中配置。油猴入口指向 [Greasy Fork](https://greasyfork.org/zh-CN/scripts/613840)，禁用 JavaScript 时可从页面同目录安装脚本。Edge 入口在审核期间保持禁用，填入正式商店网址后自动启用。商店文案见 [发布资料](store.md)。
 
 [图标](../tools/picdrop.svg)与练习插画独立绘制。演示使用收藏操作的真实浏览器画面，按教学节奏补充了鼠标位置、点击波纹和停顿。参考 [Eagle 扩展介绍](https://cn.eagle.cool/extensions)分场景演示的思路和 [Nab](https://github.com/theinstantwin/nab) 的聚焦动效。照片来自 [Pexels 许可](https://www.pexels.com/license/)下的摄影作品，未使用 AI 绘图。所有原作链接与署名均列在页面底部的「摄影作品与授权」中。成品页面只包含教程媒体，不提供单独的图库下载。
 
