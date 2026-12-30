@@ -12,7 +12,8 @@ img{display:block;border-radius:13px;object-fit:cover;width:100%;min-width:0;fle
 [[[0,257],[1,163]],[[2,432]],[[3,180],[4,240]],[[5,281],[6,139]]]
 .map(col=>'<figure>'+col.map(([i,h])=>'<img src="/'+files[i]+'.jpg" style="height:'+h+'px">').join('')+'</figure>').join('');
 async function main(){
-  const out=path.join(temp,'reels');
+  const lang=process.argv.includes('--english')?'en':'zh';
+  const out=path.join(temp,lang==='en'?'reels-en':'reels');
   await fs.mkdir(out,{recursive:true});
   const images=new Map();
   for(const id of files)images.set('/'+id+'.jpg',await fs.readFile(path.join(temp,'photos',id+'.jpg')));
@@ -27,14 +28,14 @@ async function main(){
   try{
     const downloadsPath=path.join(scratch,'output');
     ctx=await chromium.launchPersistentContext(path.join(scratch,'profile'),{
-      channel:'chromium',headless:true,downloadsPath,viewport:{width:920,height:432},deviceScaleFactor:1.5,
+      channel:process.env.PICDROP_BROWSER||'chromium',headless:true,downloadsPath,viewport:{width:920,height:432},deviceScaleFactor:1.5,
       args:['--lang=zh-CN','--disable-gpu','--disable-extensions-except='+extension,'--load-extension='+extension,'--no-first-run','--disable-background-networking']
     });
     const worker=ctx.serviceWorkers()[0]||await ctx.waitForEvent('serviceworker',{timeout:8000});
     const config=async settings=>{
       await worker.evaluate(data=>chrome.storage.local.set(data),settings);await wait(200);
     };
-    await config({lang:'zh',theme:'light',classify:true,quick:true,notes:false,folders:['灵感','设计','壁纸','摄影']});
+    await config({lang,theme:'light',classify:true,quick:true,notes:false,folders:lang==='en'?['Ideas','Design','Walls','Photos']:['灵感','设计','壁纸','摄影']});
     const page=await ctx.newPage();
     await page.goto('http://127.0.0.1:'+server.address().port+'/');
     await page.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())));
@@ -78,7 +79,7 @@ async function main(){
     await board('note',[3,1,5,6,0,2,4]);
     await m.click(361,172,{button:'right'});await capture('right');
     await m.move(457,225);await capture('right-focus');await m.click(457,225);await capture('empty');
-    const text='海报配色，蓝天与粉色墙';
+    const text=lang==='en'?'Rose & blue':'海报配色，蓝天与粉色墙';
     let count=0;
     for(const c of text){await page.keyboard.insertText(c);await capture('text-'+(++count),24)}
     await m.click(617,252);await saved('note-ok');

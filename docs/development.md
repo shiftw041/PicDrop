@@ -36,6 +36,10 @@ Edge 扩展商店和油猴脚本的地址统一配置在 [site/releases.js](../s
 
 如需重新制作教程，先将页面署名中的七张照片按数字 ID 命名为 `.test-run/photos/数字ID.jpg`，再用 `node tools/capture.cjs` 在临时浏览器中录制界面状态。运行 `node tools/motion.cjs` 生成视频和动图。需要带 libx264 和 libwebp_anim 的 FFmpeg，可使用 `FFMPEG` 环境变量指定程序。仅打包网站时可以复用现有媒体。
 
+## Edge 商店素材
+
+使用前面的照片目录，在 Windows 上设置环境变量 `PICDROP_BROWSER=msedge`，分别运行 `node tools/capture.cjs` 和 `node tools/capture.cjs --english`。然后运行 `node tools/store-assets.cjs`，根据实际界面和[发布资料](store.md)生成两种语言的截图、商店说明和图标，输出目录为 `dist/edge`。
+
 ## 更新 GitHub Pages
 
 [线上介绍页](https://shiftw041.github.io/PicDrop/)由 `gh-pages` 分支的根目录提供。更新网站时，先打包、测试并在 `main` 提交 `site/` 下的文件，再从仓库根目录运行以下命令。

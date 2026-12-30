@@ -81,8 +81,14 @@ test('介绍页 | 纵向教程、聚焦与播放、安装包、商店预留、�
   assert.deepEqual(await fs.readFile(await download.path()),archive);
   await page.setViewportSize({width:390,height:844});
   await page.emulateMedia({reducedMotion:'reduce'});
-  await page.goto(pageURL+'#top');await page.reload();
-  await page.waitForTimeout(480);await shot('site-mobile',true);await shot('site-mobile-hero');
+  // A reload after downloading can restore the scroll position at the install section.
+  await page.goto('about:blank');
+  await page.goto(pageURL);
+  await page.bringToFront();
+  await page.waitForFunction(()=>[...document.querySelectorAll('.viewport img')].every(img=>!img.hidden&&img.naturalWidth>0));
+  await shot('site-mobile',true);await shot('site-mobile-hero');
+  await page.locator('.movie').first().evaluate(el=>el.scrollIntoView({behavior:'instant',block:'center'}));
+  assert.equal(await page.locator('video').first().evaluate(v=>v.getBoundingClientRect().bottom<=innerHeight),true);
   assert.equal(await page.locator('video').evaluateAll(nodes=>nodes.every(v=>v.paused)),true);
   await page.emulateMedia({reducedMotion:'no-preference'});
   await page.waitForFunction(()=>!document.querySelector('video').paused);
