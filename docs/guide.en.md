@@ -14,7 +14,7 @@ Images go to `Downloads/picdrop` by default. Select the path in the toolbar popu
 
 ## Tampermonkey
 
-Install [Tampermonkey](https://www.tampermonkey.net/) with [Blob download support](https://www.tampermonkey.net/documentation.php#api:GM_download) (5.4.6226 or later). [Install PicDrop](https://shiftw041.github.io/PicDrop/picdrop.user.js) and refresh the page. Open **PicDrop · Preferences & tray** from the userscript menu.
+Install [Tampermonkey](https://www.tampermonkey.net/) with [Blob download support](https://www.tampermonkey.net/documentation.php#api:GM_download) (5.4.6226 or later). Select **Install this script** on [Greasy Fork](https://greasyfork.org/en/scripts/613840) and refresh the page. Open **PicDrop · Preferences & tray** from the userscript menu.
 
 The tray only lasts for the current page. Save it before refreshing or leaving. The script manager handles downloads. Browser API mode can use subfolders under Downloads. Other modes prefix the file name with the category. Only the extension supports choosing an arbitrary local folder.
 

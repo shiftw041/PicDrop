@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://github.com/shiftw041/PicDrop/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/shiftw041/PicDrop/actions/workflows/tests.yml/badge.svg?branch=main"></a>
   <a href="extension/manifest.json"><img alt="version 0.3.0" src="https://img.shields.io/badge/version-0.3.0-1672ff"></a>
-  <a href="https://shiftw041.github.io/PicDrop/picdrop.user.js"><img alt="Tampermonkey" src="https://img.shields.io/badge/Tampermonkey-install-08846f"></a>
+  <a href="https://update.greasyfork.org/scripts/613840/%E5%9B%BE%E5%85%9C%20PicDrop.user.js"><img alt="Tampermonkey" src="https://img.shields.io/badge/Tampermonkey-install-08846f"></a>
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-76a923"></a>
 </p>
 
@@ -19,7 +19,7 @@
   <a href="https://shiftw041.github.io/PicDrop/">产品介绍</a> ·
   <a href="https://shiftw041.github.io/PicDrop/#install">安装指南</a> ·
   <a href="https://shiftw041.github.io/PicDrop/picdrop.zip"><strong>扩展 ZIP</strong></a> ·
-  <a href="https://shiftw041.github.io/PicDrop/picdrop.user.js">油猴脚本</a>
+  <a href="https://greasyfork.org/zh-CN/scripts/613840">油猴脚本（Greasy Fork）</a>
 </p>
 
 <p align="center">

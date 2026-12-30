@@ -18,7 +18,7 @@
 
 ### 油猴脚本
 
-安装支持 Blob 下载的 [Tampermonkey](https://www.tampermonkey.net/)（5.4.6226 或更新版本），再点击[安装图兜脚本](https://shiftw041.github.io/PicDrop/picdrop.user.js)。在脚本管理器内确认安装，刷新图片所在页面。在油猴菜单选择「图兜 · 偏好设置与暂存」。
+安装支持 Blob 下载的 [Tampermonkey](https://www.tampermonkey.net/)（5.4.6226 或更新版本），再到 [Greasy Fork](https://greasyfork.org/zh-CN/scripts/613840) 点击「安装此脚本」。在脚本管理器内确认安装，刷新图片所在页面。在油猴菜单选择「图兜 · 偏好设置与暂存」。
 
 - 下载由脚本管理器处理。浏览器 API 模式可指定下载子目录，其他模式以分类名作为文件名前缀。实际支持取决于管理器和浏览器。任意目录授权仅扩展版支持。
 - 脚本的暂存只在当前页面有效，刷新或关闭前请先保存。批量保存使用设置里的默认收藏夹。扩展版支持跨页面暂存。
