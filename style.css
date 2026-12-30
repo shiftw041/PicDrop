@@ -55,7 +55,9 @@ h2{font-size:clamp(34px,3.5vw,50px);font-weight:710;line-height:1.25;letter-spac
 #preview.night{background:linear-gradient(145deg,#233553,#101929)}
 .install{max-width:1000px;padding:102px 0}
 .install h2{text-align:center}
-.channels{margin:44px auto 46px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.script-tip{font-size:14px;color:var(--gray);text-align:center;margin:0 auto 46px}
+.script-tip a{color:var(--blue)}
+.channels{margin:44px auto 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .channel{gap:10px;background:#f5f7fb;border-radius:16px;padding:22px 19px;white-space:nowrap}
 .channel svg{width:21px;height:21px}
 .channel strong{font-size:16px;font-weight:610}
@@ -102,7 +104,7 @@ dialog ul{padding:18px 0 0 18px;line-height:2}
   .setting-grid{grid-template-columns:minmax(0,1fr);gap:28px;max-width:580px}
   .settings,.install{padding:60px 0}#preview{min-height:510px;padding:20px}
   #preview img{width:min(280px,94%)}.choices{margin-top:20px}
-  .channels{grid-template-columns:1fr;margin:29px auto 35px}.install{max-width:570px}
+  .script-tip{margin-bottom:35px;text-align:left}.channels{grid-template-columns:1fr;margin:29px auto 14px}.install{max-width:570px}
   .channel{gap:12px;padding:17px 19px}.channel strong{font-size:16px}
   .manual li{font-size:15px}
 }
