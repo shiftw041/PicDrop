@@ -1,0 +1,16 @@
+{
+  "name": "picdrop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/core.test.cjs tests/metadata.test.cjs",
+    "test:extension": "node --test tests/extension.test.cjs",
+    "test:site": "node --test tests/site.test.cjs",
+    "art": "node tools/art.cjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100",
+    "playwright": "1.62.1",
+    "sharp": "0.35.5"
+  }
+}

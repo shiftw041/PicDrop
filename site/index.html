@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="图兜 PicDrop 是一款本地收图浏览器扩展。短拖快存，按住选择收藏夹，保存时可为图片写备注。支持桌面版 Chrome 和 Edge。">
+  <meta name="theme-color" content="#ffffff">
+  <title>图兜 PicDrop · 一拖入兜</title>
+  <link rel="icon" href="media/logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="releases.js"></script>
+  <script defer src="page.js"></script>
+</head>
+<body id="top">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="drag" viewBox="0 0 24 24"><path d="m4 3 6.5 17 3.1-6.6L21 10 4 3Zm11 12 6 6"/></symbol>
+  <symbol id="quick" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></symbol>
+  <symbol id="dock" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M3 14h18"/></symbol>
+  <symbol id="note" viewBox="0 0 24 24"><path d="M5 4h8M4 5q0-1 1-1M4 5v14q0 1 1 1h14q1 0 1-1v-7M10 15l1-4 8-8 3 3-8 8-4 1Z"/></symbol>
+  <symbol id="browser" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M3 9h18M6 6.5h.1M9 6.5h.1"/></symbol>
+  <symbol id="script" viewBox="0 0 24 24"><path d="M8 6 2 12l6 6m8-12 6 6-6 6M14 4l-4 16"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16q-1 0-1-2V5q0-2 2-2h9q2 0 2 1"/></symbol>
+</svg>
+<header class="nav wrap">
+  <a class="brand" href="#top"><img src="media/logo.png" width="38" height="38" alt="">图兜 <b>PicDrop</b></a>
+  <nav aria-label="导航"><a href="#demo">操作演示</a><a href="#prefs">偏好设置</a><a href="#install">安装指南</a></nav>
+  <a class="toplink" href="picdrop.zip" download><svg><use href="#dl"/></svg>下载 ZIP</a>
+</header>
+<main>
+  <section class="intro">
+    <h1>喜欢的图，<span>一拖入兜</span></h1>
+    <p>像手机中转站一样，拖动网页图片即可保存。<span>保存时可选分类、加备注。</span></p>
+    <a class="primary" href="#install">安装 PicDrop <svg><use href="#arrow"/></svg></a>
+  </section>
+  <section id="demo" class="demos wrap" aria-label="操作演示">
+    <article class="scene" id="quick-demo">
+      <div class="copy">
+        <div class="motif"><svg><use href="#quick"/></svg></div>
+        <h2 id="quick-title">短拖快存</h2>
+        <p id="quick-desc">开启「短拖快存」，轻拖图片后松手，<span>直接存入默认收藏夹</span></p>
+      </div>
+      <div class="movie" data-mode="quick">
+        <div class="viewport">
+          <video muted playsinline loop disablepictureinpicture disableremoteplayback preload="metadata" poster="media/quick-still.webp" src="media/quick.mp4" aria-labelledby="quick-title" aria-describedby="quick-desc"></video>
+          <img hidden alt="短拖快存" src="media/quick-still.webp" loading="lazy">
+        </div>
+      </div>
+    </article>
+
+    <article class="scene" id="drag-demo">
+      <div class="copy">
+        <div class="motif"><svg><use href="#drag"/></svg></div>
+        <h2 id="drag-title">拖动分类</h2>
+        <p id="drag-desc">开启「分类收藏」，拖动后按住不放，<span>移到目标文件夹完成分类</span></p>
+      </div>
+      <div class="movie" data-mode="drag">
+        <div class="viewport">
+          <video muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" poster="media/drag-still.webp" src="media/drag.mp4" aria-labelledby="drag-title" aria-describedby="drag-desc"></video>
+          <img hidden alt="拖动分类" src="media/drag-still.webp" loading="lazy">
+        </div>
+      </div>
+    </article>
+
+    <article class="scene" id="dock-demo">
+      <div class="copy">
+        <div class="motif"><svg><use href="#dock"/></svg></div>
+        <h2 id="dock-title">底部吸附</h2>
+        <p id="dock-desc">选择「吸底式」，<span>收图面板贴在网页底部</span></p>
+      </div>
+      <div class="movie" data-mode="dock">
+        <div class="viewport">
+          <video muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" poster="media/dock-still.webp" src="media/dock.mp4" aria-labelledby="dock-title" aria-describedby="dock-desc"></video>
+          <img hidden alt="底部吸附" src="media/dock-still.webp" loading="lazy">
+        </div>
+      </div>
+    </article>
+
+    <article class="scene" id="note-demo">
+      <div class="copy">
+        <div class="motif"><svg><use href="#note"/></svg></div>
+        <h2 id="note-title">图片备注</h2>
+        <p id="note-desc">开启「保存时备注」，<span>可将备注写入图片保存</span></p>
+      </div>
+      <div class="movie" data-mode="note">
+        <div class="viewport">
+          <video muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" poster="media/note-still.webp" src="media/note.mp4" aria-labelledby="note-title" aria-describedby="note-desc"></video>
+          <img hidden alt="图片备注" src="media/note-still.webp" loading="lazy">
+        </div>
+      </div>
+    </article>
+  </section>
+  <section class="settings" id="prefs">
+    <div class="wrap setting-grid">
+      <div>
+        <h2>偏好设置</h2>
+        <div class="choices" role="group" aria-label="设置预览">
+          <button data-shot="quick-settings" aria-pressed="false"><strong>存储路径</strong><span>默认存入「下载 / picdrop」，也可自选文件夹。</span></button>
+          <button data-shot="preferences" aria-pressed="true"><strong>图片命名</strong><span>保留原名或自动命名</span></button>
+          <button data-shot="dark" aria-pressed="false"><strong>界面与语言</strong><span>浅色、深色或跟随系统。支持中英文。</span></button>
+        </div>
+      </div>
+      <div id="preview"><img src="media/preferences.png" alt="图兜偏好设置" id="shot" loading="lazy"></div>
+    </div>
+  </section>
+  <section class="install wrap" id="install">
+    <h2>安装指南</h2>
+    <div class="channels">
+      <a class="channel" data-release="edge" aria-disabled="true"><svg><use href="#browser"/></svg><strong>Edge 扩展商店</strong><small>待上架</small></a>
+      <a class="channel" data-release="userscript" aria-disabled="true"><svg><use href="#script"/></svg><strong>油猴脚本</strong><small>待发布</small></a>
+      <a class="channel available" href="picdrop.zip" download><svg><use href="#dl"/></svg><strong>手动安装</strong><small>下载 ZIP</small></a>
+    </div>
+    <div class="manual">
+      <h3>手动安装 <span>Chrome / Edge</span></h3>
+      <ol>
+        <li>下载并解压 ZIP，保留解压后的文件夹。</li>
+        <li>将下方地址粘贴到浏览器地址栏，打开「开发者模式」。
+          <div class="addresses">
+            <button title="复制 Chrome 地址"><code>chrome://extensions</code><svg><use href="#copy"/></svg></button>
+            <button title="复制 Edge 地址"><code>edge://extensions</code><svg><use href="#copy"/></svg></button>
+            <span id="copyResult" role="status"></span>
+          </div>
+        </li>
+        <li>点击「加载已解压的扩展程序」，选择解压后的文件夹，刷新网页。</li>
+      </ol>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <a href="#top" class="brand"><img src="media/logo.png" width="30" height="30" alt="">图兜 <b>PicDrop</b></a>
+  <button id="credits">摄影作品与授权</button><a href="#top">回到顶部 ↑</a>
+</footer>
+<dialog id="sources">
+  <form method="dialog"><button aria-label="关闭">×</button></form>
+  <h3>演示中的摄影作品</h3>
+  <p>照片来自 Pexels，按 <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels 许可</a> 用于产品演示。点击可查看摄影师和原作。</p>
+  <ul>
+    <li><a href="https://www.pexels.com/photo/lighthouse-on-rocky-coast-12613239/">海岸灯塔 · Beyza Kaplan</a></li>
+    <li><a href="https://www.pexels.com/photo/ocean-seashore-with-beautiful-turquoise-water-and-sea-waves-4321802/">海岸线 · Jess Loiterton</a></li>
+    <li><a href="https://www.pexels.com/photo/pink-concrete-structure-under-blue-sky-12198920/">粉色建筑 · Jan van der Wolf</a></li>
+    <li><a href="https://www.pexels.com/photo/oranges-on-tree-12008043/">橘树 · Mathias Reding</a></li>
+    <li><a href="https://www.pexels.com/photo/aerial-shot-of-ocean-2274725/">浪花 · Damon Hall</a></li>
+    <li><a href="https://www.pexels.com/photo/sun-shining-on-a-pink-exterior-of-a-house-19017585/">阳光下的屋顶 · Yuqi Chen</a></li>
+    <li><a href="https://www.pexels.com/photo/aerial-shot-of-a-white-sand-beach-and-blue-waters-4628204/">白沙滩 · ArtHouse Studio</a></li>
+  </ul>
+</dialog>
+</body></html>
